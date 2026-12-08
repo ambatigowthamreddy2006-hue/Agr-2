@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Registration | Campus Connect</title>
+    <meta name="theme-color" content="#17324d">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
@@ -29,9 +33,16 @@
 
             <div class="form-panel">
                 <header class="form-header">
-                    <span class="step-pill">Step 1 of 1</span>
-                    <h2>Student information</h2>
-                    <p>Fields marked with <span class="required">*</span> are required.</p>
+                    <div class="form-heading-row">
+                        <div>
+                            <span class="step-pill">Step 1 of 1</span>
+                            <h2>Student information</h2>
+                        </div>
+                        <span class="secure-label" title="Your application is handled securely">
+                            <span aria-hidden="true">◉</span> Secure application
+                        </span>
+                    </div>
+                    <p class="required-note">Fields marked with <span class="required">*</span> are required.</p>
                 </header>
 
                 <form id="registrationForm" action="process.php" method="POST" novalidate>

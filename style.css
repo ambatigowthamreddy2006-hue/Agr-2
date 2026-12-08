@@ -11,6 +11,11 @@
     --success: #27725a;
 }
 
+html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -19,7 +24,7 @@
 
 body {
     min-height: 100vh;
-    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
     color: var(--ink);
     background:
         radial-gradient(circle at 12% 14%, rgba(232, 166, 106, 0.13), transparent 24rem),
@@ -620,5 +625,229 @@ textarea[aria-invalid="true"] {
 
     .intro-copy h1 {
         font-size: 34px;
+    }
+}
+
+/* Professional refinement */
+.registration-card {
+    width: min(1080px, calc(100vw - 64px));
+    min-height: 650px;
+    border-radius: 20px;
+    border-color: rgba(23, 50, 77, 0.10);
+    box-shadow: 0 30px 80px rgba(32, 48, 68, 0.16);
+}
+
+.intro-panel {
+    position: relative;
+    min-height: 650px;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 15% 88%, rgba(232, 166, 106, 0.18), transparent 15rem),
+        linear-gradient(145deg, #1b3c5a 0%, #142f49 100%);
+}
+
+.intro-panel::after {
+    content: "";
+    position: absolute;
+    right: -82px;
+    bottom: 42px;
+    z-index: -1;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 38px rgba(255,255,255,0.018),
+        0 0 0 76px rgba(255,255,255,0.012);
+}
+
+.brand {
+    font-family: "Manrope", "Segoe UI", sans-serif;
+}
+
+.brand-mark {
+    border-radius: 9px;
+    background: rgba(255,255,255,0.07);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+.eyebrow {
+    color: #eac098;
+}
+
+.intro-copy h1 {
+    font-family: "Manrope", "Segoe UI", sans-serif;
+    max-width: 330px;
+    font-size: 49px;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+}
+
+.intro-copy p {
+    color: rgba(255,255,255,0.68);
+    font-size: 14px;
+}
+
+.progress-card {
+    border-radius: 12px;
+    background: rgba(255,255,255,0.065);
+    backdrop-filter: blur(8px);
+}
+
+.form-panel {
+    padding: 38px 48px 34px;
+}
+
+.form-heading-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.secure-label {
+    margin-top: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #667382;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.secure-label span {
+    color: #3b8c70;
+    font-size: 10px;
+}
+
+.form-header {
+    margin-bottom: 20px;
+}
+
+.step-pill {
+    margin-bottom: 9px;
+    padding: 5px 8px;
+    font-family: "Manrope", "Segoe UI", sans-serif;
+    background: #eff4f7;
+}
+
+.form-header h2 {
+    font-family: "Manrope", "Segoe UI", sans-serif;
+    font-size: 29px;
+    letter-spacing: -0.03em;
+}
+
+.required-note {
+    margin-top: 6px;
+}
+
+.form-grid {
+    gap: 13px 14px;
+}
+
+.form-group label,
+.gender-group legend {
+    margin-bottom: 6px;
+    color: #4a5565;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+}
+
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+    border-color: #dfe5eb;
+    border-radius: 8px;
+    background: #fff;
+}
+
+input[type="text"],
+input[type="date"],
+select {
+    height: 44px;
+}
+
+textarea {
+    min-height: 72px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a6adb7;
+}
+
+.input-highlight,
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #527895;
+    box-shadow: 0 0 0 3px rgba(82, 120, 149, 0.10);
+}
+
+.radio-label span {
+    height: 40px;
+    border-radius: 8px;
+}
+
+.radio-label input:checked + span {
+    border-color: #527895;
+    background: #edf3f7;
+    box-shadow: inset 0 0 0 1px #527895;
+}
+
+.error {
+    min-height: 13px;
+    margin-top: 3px;
+}
+
+.form-actions {
+    margin-top: 12px;
+    padding-top: 14px;
+}
+
+.btn-submit {
+    height: 46px;
+    border-radius: 8px;
+    background: #17324d;
+    box-shadow: 0 7px 16px rgba(23, 50, 77, 0.14);
+}
+
+.btn-submit:hover {
+    background: #234b70;
+    box-shadow: 0 9px 20px rgba(23, 50, 77, 0.18);
+}
+
+@media (max-width: 900px) {
+    .registration-card {
+        width: calc(100vw - 40px);
+    }
+
+    .form-panel {
+        padding: 34px 32px;
+    }
+}
+
+@media (max-width: 720px) {
+    .registration-card {
+        width: 100%;
+    }
+
+    .intro-panel {
+        min-height: 250px;
+    }
+
+    .intro-copy h1 {
+        max-width: 280px;
+        font-size: 38px;
+    }
+
+    .form-panel {
+        padding: 26px 20px 22px;
+    }
+
+    .secure-label {
+        display: none;
     }
 }
