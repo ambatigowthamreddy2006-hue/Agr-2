@@ -66,65 +66,45 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <div class="container">
-        <h1>Student Registration Form</h1>
-
-        <?php if (!empty($errors)) { ?>
-            <!-- Show error messages if validation fails -->
-            <div class="error-box">
-                <h2>Submission Error</h2>
-                <p>Please fix the following errors:</p>
-                <ul>
-                    <?php foreach ($errors as $error) { ?>
-                        <li><?php echo htmlspecialchars($error); ?></li>
-                    <?php } ?>
-                </ul>
+    <main class="page-shell result-shell">
+        <section class="container result-card">
+            <div class="brand brand-dark">
+                <span class="brand-mark">CC</span>
+                <span>Campus Connect</span>
             </div>
 
-        <?php } else { ?>
-            <!-- Show submitted details if validation passes -->
-            <div class="result-card">
-                <h2>Registration Successful!</h2>
-                <p class="success-msg">The following details were submitted:</p>
+            <?php if (!empty($errors)) { ?>
+                <div class="error-box">
+                    <h2>Submission needs attention</h2>
+                    <p>Please fix the following details:</p>
+                    <ul>
+                        <?php foreach ($errors as $error) { ?>
+                            <li><?php echo htmlspecialchars($error); ?></li>
+                        <?php } ?>
+                    </ul>
+                </div>
+            <?php } else { ?>
+                <div class="success-heading">
+                    <span class="success-icon" aria-hidden="true">✓</span>
+                    <h2>Registration successful!</h2>
+                    <p class="success-msg">Your student details have been submitted.</p>
+                </div>
 
-                <table class="result-table">
-                    <tr>
-                        <th>Full Name</th>
-                        <td><?php echo htmlspecialchars($full_name); ?></td>
-                    </tr>
-                    <tr>
-                        <th>Email Address</th>
-                        <td><?php echo htmlspecialchars($email); ?></td>
-                    </tr>
-                    <tr>
-                        <th>Phone Number</th>
-                        <td><?php echo htmlspecialchars($phone); ?></td>
-                    </tr>
-                    <tr>
-                        <th>Date of Birth</th>
-                        <td><?php echo htmlspecialchars($dob); ?></td>
-                    </tr>
-                    <tr>
-                        <th>Gender</th>
-                        <td><?php echo htmlspecialchars($gender); ?></td>
-                    </tr>
-                    <tr>
-                        <th>Course</th>
-                        <td><?php echo htmlspecialchars($course); ?></td>
-                    </tr>
-                    <tr>
-                        <th>Address</th>
-                        <td><?php echo nl2br(htmlspecialchars($address)); ?></td>
-                    </tr>
-                </table>
+                <dl class="result-table">
+                    <div><dt>Full name</dt><dd><?php echo htmlspecialchars($full_name); ?></dd></div>
+                    <div><dt>Email address</dt><dd><?php echo htmlspecialchars($email); ?></dd></div>
+                    <div><dt>Phone number</dt><dd><?php echo htmlspecialchars($phone); ?></dd></div>
+                    <div><dt>Date of birth</dt><dd><?php echo htmlspecialchars($dob); ?></dd></div>
+                    <div><dt>Gender</dt><dd><?php echo htmlspecialchars($gender); ?></dd></div>
+                    <div><dt>Course</dt><dd><?php echo htmlspecialchars($course); ?></dd></div>
+                    <div><dt>Address</dt><dd><?php echo nl2br(htmlspecialchars($address)); ?></dd></div>
+                </dl>
+            <?php } ?>
+
+            <div class="back-link">
+                <a href="index.php" class="btn-back"><span aria-hidden="true">←</span> Back to form</a>
             </div>
-        <?php } ?>
-
-        <div class="back-link">
-            <a href="index.php" class="btn-back">Go Back to Form</a>
-        </div>
-    </div>
-
+        </section>
+    </main>
 </body>
 </html>

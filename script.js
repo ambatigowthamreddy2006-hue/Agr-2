@@ -3,6 +3,7 @@
 $(document).ready(function () {
     $("input, select, textarea").focus(function () {
         $(this).addClass("input-highlight");
+        $(this).removeAttr("aria-invalid");
     });
 
     $("input, select, textarea").blur(function () {
@@ -38,12 +39,16 @@ document.getElementById("registrationForm").addEventListener("submit", function 
     document.getElementById("genderError").innerHTML = "";
     document.getElementById("courseError").innerHTML = "";
     document.getElementById("addressError").innerHTML = "";
+    document.querySelectorAll("[aria-invalid='true']").forEach(function (field) {
+        field.removeAttribute("aria-invalid");
+    });
 
     var isValid = true;
 
     // Check Full Name
     if (fullName === "") {
         document.getElementById("nameError").innerHTML = "Full name is required.";
+        document.getElementById("full_name").setAttribute("aria-invalid", "true");
         isValid = false;
     }
 
@@ -51,9 +56,11 @@ document.getElementById("registrationForm").addEventListener("submit", function 
     var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (email === "") {
         document.getElementById("emailError").innerHTML = "Email address is required.";
+        document.getElementById("email").setAttribute("aria-invalid", "true");
         isValid = false;
     } else if (!emailPattern.test(email)) {
         document.getElementById("emailError").innerHTML = "Please enter a valid email address.";
+        document.getElementById("email").setAttribute("aria-invalid", "true");
         isValid = false;
     }
 
@@ -61,33 +68,41 @@ document.getElementById("registrationForm").addEventListener("submit", function 
     var phonePattern = /^[0-9]{10}$/;
     if (phone === "") {
         document.getElementById("phoneError").innerHTML = "Phone number is required.";
+        document.getElementById("phone").setAttribute("aria-invalid", "true");
         isValid = false;
     } else if (!phonePattern.test(phone)) {
         document.getElementById("phoneError").innerHTML = "Phone number must contain exactly 10 digits.";
+        document.getElementById("phone").setAttribute("aria-invalid", "true");
         isValid = false;
     }
 
     // Check Date of Birth
     if (dob === "") {
         document.getElementById("dobError").innerHTML = "Date of birth is required.";
+        document.getElementById("dob").setAttribute("aria-invalid", "true");
         isValid = false;
     }
 
     // Check Gender
     if (gender === "") {
         document.getElementById("genderError").innerHTML = "Please select your gender.";
+        document.querySelectorAll('input[name="gender"]').forEach(function (radio) {
+            radio.setAttribute("aria-invalid", "true");
+        });
         isValid = false;
     }
 
     // Check Course
     if (course === "") {
         document.getElementById("courseError").innerHTML = "Please select a course.";
+        document.getElementById("course").setAttribute("aria-invalid", "true");
         isValid = false;
     }
 
     // Check Address
     if (address === "") {
         document.getElementById("addressError").innerHTML = "Address is required.";
+        document.getElementById("address").setAttribute("aria-invalid", "true");
         isValid = false;
     }
 
